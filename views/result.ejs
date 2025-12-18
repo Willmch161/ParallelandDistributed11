@@ -1,0 +1,21 @@
+<h2 class="text-2xl mb-6">Search Results</h2>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+    <% events.forEach(e => { %>
+        <div class="bg-gray-800 rounded overflow-hidden hover:scale-105 transition">
+            <img src="<%= e.images[0].url %>" class="h-48 w-full object-cover">
+            <div class="p-3">
+                <h3 class="font-bold">
+                    <%= e.name %>
+                </h3>
+                <p class="text-sm text-gray-400">
+                    <%= e.dates.start.localDate %>
+                </p>
+                <form action="/events/favorite" method="POST">
+                    <input type="hidden" name="name" value="<%= e.name %>">
+                    <button class="mt-2 text-sm text-red-400">❤ Favorite</button>
+                </form>
+            </div>
+        </div>
+        <% }) %>
+</div>

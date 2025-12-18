@@ -1,0 +1,11 @@
+<% layout("layout") %>
+
+    <h2 class="text-3xl mb-6">My Favorites</h2>
+
+    <ul class="space-y-4">
+        <% favorites.forEach(f => { %>
+            <li class="bg-gray-800 p-4 rounded">
+                <%= f.name %>
+            </li>
+            <% }) %>
+    </ul>
